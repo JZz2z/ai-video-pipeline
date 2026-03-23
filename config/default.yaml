@@ -5,6 +5,10 @@ style:
   preset: cinematic
 
 pipeline:
+  preview:
+    mode: auto      # auto, kitty, iterm2, sixel, chafa, block, external, path
+    width: 60       # preview width in terminal columns
+
   human_gates:
     script: true
     storyboard: true

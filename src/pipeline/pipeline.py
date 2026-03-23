@@ -8,6 +8,7 @@ import yaml
 from rich.console import Console
 
 from pipeline.agents.human_gate import HumanGate
+from pipeline.preview.renderer import PreviewMode
 from pipeline.core.checkpoint import Checkpoint
 from pipeline.core.models import Project, Style
 from pipeline.providers.llm.mock import MockLLMProvider
@@ -55,8 +56,18 @@ class Pipeline:
 
     def _make_gate(self, stage_name: str) -> HumanGate:
         gates = self.config.get("pipeline", {}).get("human_gates", {})
+        preview_cfg = self.config.get("pipeline", {}).get("preview", {})
         enabled = gates.get(stage_name, True)
-        return HumanGate(enabled=enabled)
+        mode_str = preview_cfg.get("mode", "auto")
+        try:
+            mode = PreviewMode(mode_str)
+        except ValueError:
+            mode = PreviewMode.AUTO
+        return HumanGate(
+            enabled=enabled,
+            preview_mode=mode,
+            preview_width=preview_cfg.get("width", 60),
+        )
 
     def _load_style(self) -> Style:
         style_name = self.config.get("style", {}).get("preset", "default")
