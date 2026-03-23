@@ -1,0 +1,26 @@
+project:
+  output_dir: ./output
+
+style:
+  preset: cinematic
+
+pipeline:
+  human_gates:
+    script: true
+    storyboard: true
+    visual: true
+    audio: false
+    compose: true
+
+  copy_polish:
+    max_rounds: 5
+    quality_threshold: 0.8
+
+  scene_parallel:
+    max_workers: 4
+
+providers:
+  llm: claude
+  image: flux
+  video: kling
+  tts: edge

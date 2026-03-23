@@ -1,0 +1,20 @@
+name: cinematic
+description: Cinematic film look with dramatic lighting
+
+color_palette:
+  primary: warm_amber
+  shadows: deep_blue
+  highlights: golden
+
+art_style: photorealistic cinematic
+aspect_ratio: "16:9"
+mood: dramatic, contemplative
+lighting: golden hour, volumetric
+camera: shallow depth of field, slow dolly
+
+typography:
+  font_style: sans-serif minimal
+  subtitle_position: bottom_center
+
+prompt_suffix: "cinematic lighting, film grain, shallow depth of field, 8k, professional color grading"
+negative_prompt: "cartoon, anime, low quality, blurry, watermark, text overlay"
